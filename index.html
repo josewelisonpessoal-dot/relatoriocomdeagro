@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Relatório de Avaliação de Algodão | Comdeagro</title>
+<link href="https://res.cloudinary.com/dadasrct7/image/upload/v1779753827/app-icon_v4_fxuw8g.png" rel="icon" type="image/png"/>
+<link href="https://res.cloudinary.com/dadasrct7/image/upload/v1779753827/app-icon_v4_fxuw8g.png" rel="apple-touch-icon"/>
+<meta content="#005aa6" name="theme-color"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+    :root{
+      --azul:#005aa6;
+      --verde:#059447;
+      --verde2:#9ac957;
+      --escuro:#0f172a;
+      --algodao:#f8fafc;
+    }
+    *{box-sizing:border-box}
+    body{font-family:Inter,Arial,sans-serif;background:#f3f7fb;color:#0f172a}
+    .hero{background:linear-gradient(135deg,#ffffff 0%,#edf7ff 45%,#eaf7e8 100%)}
+    .card{background:white;border:1px solid #e2e8f0;border-radius:24px;box-shadow:0 12px 30px rgba(15,23,42,.08)}
+    .input{width:100%;border:1px solid #cbd5e1;border-radius:14px;padding:10px 12px;background:white;outline:none}
+    .input:focus{border-color:var(--azul);box-shadow:0 0 0 3px rgba(0,90,166,.12)}
+    .btn{border-radius:14px;padding:11px 16px;font-weight:800;transition:.2s;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+    .btn:hover{transform:translateY(-1px)}
+    .btn-primary{background:var(--azul);color:white}.btn-green{background:var(--verde);color:white}.btn-dark{background:#0f172a;color:white}.btn-light{background:#e2e8f0;color:#0f172a}
+    .print-only{display:none}
+    @media print{
+      body{background:white}.no-print{display:none!important}.print-only{display:block}.card{box-shadow:none;border:1px solid #cbd5e1}.page-break{page-break-before:always}
+      main{max-width:100%!important;padding:0!important}.print-area{display:block!important}.grid{display:block!important}.card{margin-bottom:14px}
+      .desktop-table{display:none!important}.mobile-records{display:grid!important;gap:10px}.record-card{break-inside:avoid;border:1px solid #cbd5e1;border-radius:14px;padding:10px;background:white}.record-grid{display:grid!important;grid-template-columns:repeat(2,1fr);gap:6px 10px;font-size:10px}.record-grid b{display:block;color:#64748b;font-size:8px;text-transform:uppercase}.overflow-x-auto{overflow:visible!important}.material-card{break-inside:avoid}.material-list{font-size:10px}
+    }
+    .cultivar-card { border-left: 4px solid var(--verde); padding-left: 10px; margin-bottom: 15px; }
+    .cultivar-title { font-weight: 800; color: var(--azul); margin-bottom: 5px; }
+    .cultivar-info { font-size: 0.85rem; color: #475569; }
+    .app-icon{width:70px;height:70px;object-fit:contain;border-radius:18px;background:white;padding:8px;box-shadow:0 10px 24px rgba(15,23,42,.12)}
+    .suffix-wrap{position:relative}.suffix-wrap input{padding-right:44px}.suffix{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:.75rem;font-weight:900;color:#64748b}
+    .material-card{background:linear-gradient(180deg,#ffffff 0%,#f8fafc 100%);border:1px solid #e2e8f0;border-radius:22px;overflow:hidden;box-shadow:0 10px 22px rgba(15,23,42,.06)}
+    .material-img{width:100%;height:220px;object-fit:cover;background:#f1f5f9}.material-body{padding:16px}.material-list{margin-top:10px;display:grid;gap:7px;font-size:.9rem;color:#334155}.material-list li{display:flex;gap:8px}.material-list li:before{content:'•';font-weight:900;color:var(--verde)}
+    .mobile-records{display:none}
+    @media(max-width:768px){
+      .desktop-table{display:none}.mobile-records{display:grid;gap:12px}.record-card{border:1px solid #e2e8f0;border-radius:18px;padding:12px;background:#fff}.record-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:.8rem}.record-grid b{display:block;color:#64748b;font-size:.68rem;text-transform:uppercase}.material-img{height:auto}.app-icon{width:56px;height:56px}
+    }
+
+  </style>
+</head>
+<body>
+<main class="max-w-7xl mx-auto p-4 md:p-6">
+<header class="hero card p-5 md:p-6 mb-5 overflow-hidden relative">
+<div class="absolute right-0 top-0 w-40 h-40 bg-green-200 rounded-full blur-3xl opacity-50"></div>
+<div class="relative flex flex-col md:flex-row md:items-center md:justify-between gap-5">
+<div class="flex items-center gap-4">
+<img alt="Comdeagro" class="w-56 max-w-full object-contain" onerror="this.style.display='none'" src="https://res.cloudinary.com/dadasrct7/image/upload/v1779733548/logo01_tcjkbl.png"/>
+<div class="hidden md:block h-16 w-px bg-slate-300"></div>
+<div>
+<p class="text-sm font-black text-green-700 uppercase tracking-wider">Relatório técnico de campo</p>
+<h1 class="text-2xl md:text-4xl font-black text-blue-800">Avaliação de Algodão</h1>
+</div>
+</div>
+<div class="flex items-center gap-3 no-print">
+<img alt="Ícone Pluma de Algodão" class="app-icon" src="https://res.cloudinary.com/dadasrct7/image/upload/v1779753827/app-icon_v4_fxuw8g.png"/>
+</div>
+</div>
+</header>
+<section class="card p-5 mb-5">
+<h2 class="text-xl font-black text-blue-800 mb-4">Identificação da área</h2>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+<label class="text-sm font-bold">NOME DO PRODUTOR<input class="input mt-1" id="parceiro" placeholder="Nome do produtor"/></label>
+<label class="text-sm font-bold">FAZENDA<input class="input mt-1" id="fazenda" placeholder="Fazenda"/></label>
+<label class="text-sm font-bold">CIDADE
+          <select class="input mt-1" id="cidade">
+<option value="">Selecione a cidade</option>
+<option>Acorizal</option><option>Água Boa</option><option>Alta Floresta</option><option>Alto Araguaia</option><option>Alto Boa Vista</option><option>Alto Garças</option><option>Alto Paraguai</option><option>Alto Taquari</option><option>Apiacás</option><option>Araguaiana</option><option>Araguainha</option><option>Araputanga</option><option>Arenápolis</option><option>Aripuanã</option><option>Barão de Melgaço</option><option>Barra do Bugres</option><option>Barra do Garças</option><option>Boa Esperança do Norte</option><option>Bom Jesus do Araguaia</option><option>Brasnorte</option><option>Cáceres</option><option>Campinápolis</option><option>Campo Novo do Parecis</option><option>Campo Verde</option><option>Campos de Júlio</option><option>Canabrava do Norte</option><option>Canarana</option><option>Carlinda</option><option>Castanheira</option><option>Chapada dos Guimarães</option><option>Cláudia</option><option>Cocalinho</option><option>Colíder</option><option>Colniza</option><option>Comodoro</option><option>Confresa</option><option>Conquista d'Oeste</option><option>Cotriguaçu</option><option>Cuiabá</option><option>Curvelândia</option><option>Denise</option><option>Diamantino</option><option>Dom Aquino</option><option>Feliz Natal</option><option>Figueirópolis d'Oeste</option><option>Gaúcha do Norte</option><option>General Carneiro</option><option>Glória d'Oeste</option><option>Guarantã do Norte</option><option>Guiratinga</option><option>Indiavaí</option><option>Ipiranga do Norte</option><option>Itanhangá</option><option>Itaúba</option><option>Itiquira</option><option>Jaciara</option><option>Jangada</option><option>Jauru</option><option>Juara</option><option>Juína</option><option>Juruena</option><option>Juscimeira</option><option>Lambari d'Oeste</option><option>Lucas do Rio Verde</option><option>Luciara</option><option>Marcelândia</option><option>Matupá</option><option>Mirassol d'Oeste</option><option>Nobres</option><option>Nortelândia</option><option>Nossa Senhora do Livramento</option><option>Nova Bandeirantes</option><option>Nova Brasilândia</option><option>Nova Canaã do Norte</option><option>Nova Guarita</option><option>Nova Lacerda</option><option>Nova Marilândia</option><option>Nova Maringá</option><option>Nova Monte Verde</option><option>Nova Mutum</option><option>Nova Nazaré</option><option>Nova Olímpia</option><option>Nova Santa Helena</option><option>Nova Ubiratã</option><option>Nova Xavantina</option><option>Novo Horizonte do Norte</option><option>Novo Mundo</option><option>Novo Santo Antônio</option><option>Novo São Joaquim</option><option>Paranaíta</option><option>Paranatinga</option><option>Pedra Preta</option><option>Peixoto de Azevedo</option><option>Planalto da Serra</option><option>Poconé</option><option>Pontal do Araguaia</option><option>Ponte Branca</option><option>Pontes e Lacerda</option><option>Porto Alegre do Norte</option><option>Porto dos Gaúchos</option><option>Porto Esperidião</option><option>Porto Estrela</option><option>Poxoréu</option><option>Primavera do Leste</option><option>Querência</option><option>Reserva do Cabaçal</option><option>Ribeirão Cascalheira</option><option>Ribeirãozinho</option><option>Rio Branco</option><option>Rondolândia</option><option>Rondonópolis</option><option>Rosário Oeste</option><option>Salto do Céu</option><option>Santa Carmem</option><option>Santa Cruz do Xingu</option><option>Santa Rita do Trivelato</option><option>Santa Terezinha</option><option>Santo Afonso</option><option>Santo Antônio do Leste</option><option>Santo Antônio de Leverger</option><option>São Félix do Araguaia</option><option>São José do Povo</option><option>São José do Rio Claro</option><option>São José do Xingu</option><option>São José dos Quatro Marcos</option><option>São Pedro da Cipa</option><option>Sapezal</option><option>Serra Nova Dourada</option><option>Sinop</option><option>Sorriso</option><option>Tabaporã</option><option>Tangará da Serra</option><option>Tapurah</option><option>Terra Nova do Norte</option><option>Tesouro</option><option>Torixoréu</option><option>União do Sul</option><option>Vale de São Domingos</option><option>Várzea Grande</option><option>Vera</option><option>Vila Bela da Santíssima Trindade</option><option>Vila Rica</option>
+</select>
+</label>
+<label class="text-sm font-bold">COORDENADOR TÉCNICO<input class="input mt-1" id="coordenadorTecnico" value="Gustavo Magnani"/></label>
+<label class="text-sm font-bold">DM RESPONSÁVEL<input class="input mt-1" id="dmResponsavel" placeholder="DM responsável" value="Camila Mocellin"/></label>
+<label class="text-sm font-bold">POSICIONAMENTO
+          <select class="input mt-1" id="posicionamento">
+<option value="">Selecione</option>
+<option>1° safra</option>
+<option>Fechamento de 1° safra</option>
+<option>Abertura de 2° safra</option>
+<option>Fechamento de 2° safra</option>
+</select>
+</label>
+<label class="text-sm font-bold">CULTIVAR
+          <div class="flex gap-1 mt-1">
+<select class="input" id="cultivarSelect" onchange="document.getElementById('cultivar').value = this.value">
+<option value="">Selecione ou digite</option>
+<option>IMA 303B3XF</option>
+<option>IMA 3010B2RF</option>
+<option>IMA 4807B2RF</option>
+<option>IMA 712B3XF</option>
+<option>IMA 707B3XF</option>
+<option>IMA 497B3XF</option>
+<option>IMA 893B3XF</option>
+</select>
+<input class="input" id="cultivar" placeholder="Manual"/>
+</div>
+</label>
+<label class="text-sm font-bold">DATA DE PLANTIO<input class="input mt-1" id="dataPlantio" type="date"/></label>
+<label class="text-sm font-bold">POPULAÇÃO DE PLANTAS<input class="input mt-1" id="populacao" placeholder="Ex: 7 pl/m"/></label>
+<label class="text-sm font-bold">STAND FINAL<input class="input mt-1" id="stand" placeholder="Ex: 6,5 pl/m"/></label>
+<label class="text-sm font-bold">ÁREA PLANTADA ha<input class="input mt-1" id="area" placeholder="ha" type="number"/></label>
+<label class="text-sm font-bold">LOCALIZAÇÃO (LAT)<input class="input mt-1" id="lat" placeholder="Latitude"/></label>
+<label class="text-sm font-bold">LOCALIZAÇÃO (LNG)<input class="input mt-1" id="lng" placeholder="Longitude"/></label>
+<div class="flex items-end">
+<button class="btn btn-light w-full" onclick="capturarLocalizacao()">REGISTRAR LOCALIZAÇÃO</button>
+</div>
+<div class="md:col-span-2 text-sm font-bold">LINK DA LOCALIZAÇÃO
+          <div class="input mt-1 text-blue-700 font-bold min-h-[42px] flex items-center" id="localizacaoLink">Capture a localização para gerar o link.</div>
+</div>
+<label class="text-sm font-bold">CONCORRENTES<input class="input mt-1" id="concorrente" placeholder="Material comparativo"/></label>
+<label class="text-sm font-bold">DATA DA COLHEITA<input class="input mt-1" id="dataColheita" type="date"/></label>
+</div>
+</section>
+<section class="card p-5 mb-5">
+<h2 class="text-xl font-black text-blue-800 mb-4">Avaliação Parâmetros</h2>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+<label class="text-sm font-bold">ALTURA DE PLANTA (m)<input class="input mt-1" id="altura" placeholder="Ex: 1.10" step="0.01" type="number"/></label>
+<label class="text-sm font-bold">NÚMERO DE NÓS DA HASTE PRINCIPAL
+          <select class="input mt-1" id="numeroNos">
+<script>for(let i=0;i<=30;i++) document.write(`<option>${i}</option>`)</script>
+</select>
+</label>
+<label class="text-sm font-bold">1º RAMO REPRODUTIVO
+          <select class="input mt-1" id="primeiroRamo">
+<option value="">Selecione</option>
+<script>for(let i=5;i<=11;i++) document.write(`<option>${i}º Nó</option>`)</script>
+</select>
+</label>
+<label class="text-sm font-bold">DAE (DIAS APÓS A EMERGÊNCIA)<input class="input mt-1" id="dae" placeholder="Ex: 120" type="number"/></label>
+<label class="text-sm font-bold">NÚMERO DE MAÇAS<input class="input mt-1" id="numeroMacas" type="number"/></label>
+<label class="text-sm font-bold">NÚMERO DE ABORTOS<input class="input mt-1" id="numeroAbortos" type="number"/></label>
+<label class="text-sm font-bold">PRIMEIRO CAPULHO
+          <select class="input mt-1" id="primeiroCapulho">
+<option value="">Selecione</option>
+<script>for(let i=5;i<=11;i++) document.write(`<option>${i}º Nó</option>`)</script>
+</select>
+</label>
+<label class="text-sm font-bold">ÚLTIMO CAPULHO
+          <select class="input mt-1" id="ultimoCapulho">
+<option value="">Selecione</option>
+<script>for(let i=1;i<=30;i++) document.write(`<option>${i}º Nó</option>`)</script>
+</select>
+</label>
+<label class="text-sm font-bold">CAPULHOS POR METRO<input class="input mt-1" id="capulhosMetro" type="number"/></label>
+<label class="text-sm font-bold">METROS COLHIDO<input class="input mt-1" id="metrosColhido" placeholder="Ex: 2" step="0.01" type="number"/></label>
+<label class="text-sm font-bold">CAPULHOS POR PLANTA<input class="input mt-1" id="capulhosPlanta" type="number"/></label>
+<label class="text-sm font-bold">RENDIMENTO DE AMOSTRAS<div class="suffix-wrap mt-1"><input class="input" id="rendimentoAM" placeholder="Ex: 41,2"/><span class="suffix">%</span></div></label>
+<label class="text-sm font-bold">RF Algodoeira<input class="input mt-1" id="rfAlgodoeira"/></label>
+<label class="text-sm font-bold">PRODUTIVIDADE CAROÇO (@)<input class="input mt-1" id="prodCaroco" placeholder="Unidade em @" step="0.01" type="number"/></label>
+<label class="text-sm font-bold">FIBRA ESTIMADA<div class="suffix-wrap mt-1"><input class="input" id="fibraEst"/><span class="suffix">%</span></div></label>
+<label class="text-sm font-bold">MIC<input class="input mt-1" id="mic" placeholder="Ex: 4,6"/></label>
+<label class="text-sm font-bold">SFI<input class="input mt-1" id="sfi" placeholder="Ex: 7,5"/></label>
+<label class="text-sm font-bold">STR<input class="input mt-1" id="str" placeholder="Ex: 32,4"/></label>
+</div>
+<label class="text-sm font-bold block mt-3">Observações<textarea class="input mt-1" id="observacao" placeholder="Diagnóstico técnico..." rows="3"></textarea></label>
+<div class="flex flex-wrap gap-2 mt-4 no-print">
+<button class="btn btn-green" onclick="adicionarRegistro()">Adicionar registro</button>
+</div>
+</section>
+<section class="card p-5 mb-5 overflow-x-auto">
+<h2 class="text-xl font-black text-blue-800 mb-3">Tabela de registros</h2>
+<table class="w-full text-xs border-collapse min-w-[1300px] desktop-table">
+<thead class="bg-blue-800 text-white">
+<tr>
+<th class="p-2 text-left">Cultivar</th>
+<th class="p-2 text-left">Altura</th>
+<th class="p-2 text-left">Nós</th>
+<th class="p-2 text-left">1º Ramo</th>
+<th class="p-2 text-left">DAE</th>
+<th class="p-2 text-left">Maçãs</th>
+<th class="p-2 text-left">Abortos</th>
+<th class="p-2 text-left">1º Cap.</th>
+<th class="p-2 text-left">Últ. Cap.</th>
+<th class="p-2 text-left">Cap./m</th>
+<th class="p-2 text-left">Metros</th>
+<th class="p-2 text-left">Cap./pl</th>
+<th class="p-2 text-left">Rend. AM</th>
+<th class="p-2 text-left">RF Algod.</th>
+<th class="p-2 text-left">Prod. (@)</th>
+<th class="p-2 text-left">Fibra Est.</th>
+<th class="p-2 text-left">MIC</th>
+<th class="p-2 text-left">SFI</th>
+<th class="p-2 text-left">STR</th>
+<th class="p-2 no-print">Ações</th>
+</tr>
+</thead>
+<tbody id="tabela"></tbody>
+</table>
+<div class="mobile-records" id="tabelaMobile"></div>
+</section>
+<section class="card p-5 mb-5">
+<h2 class="text-xl font-black text-blue-800 mb-3">Conclusão para o cliente</h2>
+<label class="text-sm font-bold">Resumo executivo<textarea class="input mt-1" id="resumoCliente" placeholder="Escreva a conclusão técnica..." rows="5"></textarea></label>
+</section>
+<section class="card p-5 mb-5">
+<h2 class="text-xl font-black text-blue-800 mb-4">Segue nosso portfólio de cultivares</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="materiaisIMA"><article class="material-card"><div class="material-body"><h3 class="text-lg font-black text-blue-800">IMA 303B3XF</h3><ul class="material-list"><li><b>Ciclo:</b> médio</li><li><b>Resistências:</b> Ra2R, RNm e RMR</li><li><b>Regulador de crescimento:</b> média exigência</li><li><b>Fertilidade:</b> exigente</li><li><b>Peso do capulho:</b> 5,5 g</li><li><b>Rendimento de fibra:</b> 41,2%</li><li><b>Produtividade:</b> 401 @/ha</li><li><b>Qualidade de fibra:</b> UHML 30,9 mm | MIC 4,6 | SFI 7,5% | STR 32,4 g/tex</li></ul></div></article><article class="material-card"><div class="material-body"><h3 class="text-lg font-black text-blue-800">IMA 3010B2RF</h3><ul class="material-list"><li><b>Ciclo:</b> médio/precoce</li><li><b>População:</b> 6 a 7 pl/m em 0,76 m | 7 a 8 pl/m em 0,90 m</li><li><b>Peso do capulho:</b> 5,5 a 6,0 g</li><li><b>Fertilidade:</b> exigente</li><li><b>Regulador de crescimento:</b> média exigência</li><li><b>Fibra:</b> rendimento 38 a 39% | comprimento 30,5 mm | resistência 32 gf/tex | micronaire 4,5</li><li><b>Doenças:</b> mancha de ramulária resistente; bacteriose suscetível; doença azul resistente; nematoides com resistência a Meloidogyne incognita e moderada a Rotylenchulus reniformis</li></ul></div></article><article class="material-card"><div class="material-body"><h3 class="text-lg font-black text-blue-800">IMA 4807B2RF</h3><ul class="material-list"><li><b>Ciclo:</b> médio</li><li><b>População:</b> 6 a 7 pl/m em 0,76 m | 7 a 8 pl/m em 0,90 m</li><li><b>Peso do capulho:</b> 5,5 a 6,0 g</li><li><b>Fertilidade:</b> exigente</li><li><b>Regulador de crescimento:</b> exigente</li><li><b>Fibra:</b> rendimento 37 a 38% | comprimento 30,5 mm | resistência 33 gf/tex | micronaire 4,6</li><li><b>Doenças:</b> mancha de ramulária resistente; bacteriose suscetível; doença azul resistente; nematoides com resistência a Meloidogyne incognita e moderada a Rotylenchulus reniformis</li></ul></div></article><article class="material-card"><div class="material-body"><h3 class="text-lg font-black text-blue-800">IMA 893B3XF</h3><ul class="material-list"><li><b>Ciclo:</b> médio/tardio</li><li><b>Peso do capulho:</b> 5,3 g</li><li><b>Fertilidade:</b> exigente</li><li><b>Regulador de crescimento:</b> média exigência</li><li><b>Fibra:</b> rendimento 44,4% | UHML 31,2 | MIC 4,4 | SFI 7,6% | STR 30,7</li><li><b>Doenças:</b> resistente à mancha de ramulária e nematoides</li></ul></div></article><article class="material-card"><div class="material-body"><h3 class="text-lg font-black text-blue-800">IMA 497B3XF</h3><ul class="material-list"><li><b>Ciclo:</b> médio</li><li><b>Peso do capulho:</b> 5,5 a 6,5 g</li><li><b>Fertilidade:</b> exigente</li><li><b>Regulador de crescimento:</b> média exigência</li><li><b>Fibra:</b> rendimento 42% | comprimento 30,5 mm | resistência 32 gf/tex | micronaire 4,5</li><li><b>Doenças:</b> resistente à mancha de ramulária e doença azul</li></ul></div></article><article class="material-card"><div class="material-body"><h3 class="text-lg font-black text-blue-800">IMA 712B3XF</h3><ul class="material-list"><li><b>Ciclo:</b> médio/precoce</li><li><b>Peso do capulho:</b> 5,3 a 5,5 g</li><li><b>Fertilidade:</b> exigente</li><li><b>Regulador de crescimento:</b> média exigência</li><li><b>Fibra:</b> rendimento 41,5% | comprimento 31 mm | resistência 32 gf/tex | micronaire 4,3</li><li><b>Doenças:</b> resistente à mancha de ramulária e doença azul</li></ul></div></article><article class="material-card"><div class="material-body"><h3 class="text-lg font-black text-blue-800">IMA 707B3XF</h3><ul class="material-list"><li><b>Ciclo:</b> médio/precoce</li><li><b>Peso do capulho:</b> 5,3 a 5,5 g</li><li><b>Fertilidade:</b> exigente</li><li><b>Regulador de crescimento:</b> média exigência</li><li><b>Fibra:</b> rendimento 41,5% | comprimento 30 mm | resistência 32 gf/tex | micronaire 4,3</li><li><b>Doenças:</b> resistente à mancha de ramulária e doença azul</li></ul></div></article><article class="material-card"><div class="material-body"><h3 class="text-lg font-black text-blue-800">IMA 3764B2RF</h3><ul class="material-list"><li><b>Ciclo:</b> médio/tardio</li><li><b>Peso do capulho:</b> 6,3 g</li><li><b>Fertilidade:</b> exigente</li><li><b>Regulador de crescimento:</b> exigente</li><li><b>Fibra:</b> rendimento 41 a 42% | comprimento 31,4 mm | resistência 34,6 gf/tex | micronaire 4,8</li><li><b>Doenças:</b> resistente à bacteriose e doença azul</li></ul></div></article><article class="material-card"><div class="material-body"><h3 class="text-lg font-black text-blue-800">IMA 5901B2RF</h3><ul class="material-list"><li><b>Ciclo:</b> médio/precoce</li><li><b>Peso do capulho:</b> 5,2 a 5,7 g</li><li><b>Fertilidade:</b> exigente e responsivo</li><li><b>Regulador de crescimento:</b> folga inicial</li><li><b>Fibra:</b> rendimento 39 a 41% | comprimento 29,8 mm | resistência 29,8 gf/tex | micronaire 4,1</li><li><b>Doenças:</b> resistente à doença azul e nematoides</li></ul></div></article><article class="material-card"><div class="material-body"><h3 class="text-lg font-black text-blue-800">IMA 5801B2RF</h3><ul class="material-list"><li><b>Ciclo:</b> médio/precoce</li><li><b>Peso do capulho:</b> 5,4 a 5,6 g</li><li><b>Fertilidade:</b> exigente e responsivo</li><li><b>Regulador de crescimento:</b> exigência inicial</li><li><b>Fibra:</b> rendimento 38 a 40% | comprimento 29,5 mm | resistência 29,7 gf/tex | micronaire 4,4</li><li><b>Doenças:</b> resistente à doença azul e nematoides</li></ul></div></article></div>
+</section>
+<section class="card p-5 mb-5 no-print">
+<h2 class="text-xl font-black text-blue-800 mb-3">Baixar arquivos e ações finais</h2>
+<p class="text-sm text-slate-600 mb-4">Após preencher os dados e adicionar os registros, utilize os botões abaixo para salvar, limpar ou baixar o relatório.</p>
+<div class="flex flex-wrap gap-2">
+<button class="btn btn-light" onclick="limparTudo()">Limpar</button>
+<button class="btn btn-green" onclick="salvarLocal()">Salvar</button>
+<button class="btn btn-primary" onclick="exportarCSV()">Exportar CSV</button>
+<button class="btn btn-dark" onclick="gerarPDF()">Exportar PDF cliente</button>
+</div>
+</section>
+</main>
+<script>
+  let registros = JSON.parse(localStorage.getItem('relatorioAlgodaoComdeagro_v4') || '[]');
+
+  function v(id){return document.getElementById(id).value}
+  function set(id,val){document.getElementById(id).value=val||''}
+
+  function adicionarRegistro(){
+    const reg = {
+      cultivar: v('cultivar'),
+      altura: v('altura'),
+      nos: v('numeroNos'),
+      primeiroRamo: v('primeiroRamo'),
+      dae: v('dae'),
+      macas: v('numeroMacas'),
+      abortos: v('numeroAbortos'),
+      primeiroCapulho: v('primeiroCapulho'),
+      ultimoCapulho: v('ultimoCapulho'),
+      capulhosMetro: v('capulhosMetro'),
+      metrosColhido: v('metrosColhido'),
+      capulhosPlanta: v('capulhosPlanta'),
+      rendimentoAM: v('rendimentoAM'),
+      rfAlgodoeira: v('rfAlgodoeira'),
+      prodCaroco: v('prodCaroco'),
+      fibraEst: v('fibraEst'),
+      mic: v('mic'),
+      sfi: v('sfi'),
+      str: v('str'),
+      observacao: v('observacao')
+    };
+    registros.push(reg);
+    set('observacao', '');
+    persistir();
+  }
+
+  function render(){
+    const tb = document.getElementById('tabela');
+    tb.innerHTML = '';
+    registros.forEach((r, i) => {
+      tb.innerHTML += `
+        <tr class="border-b hover:bg-slate-50">
+          <td class="p-2 font-bold text-blue-800">${r.cultivar || '-'}</td>
+          <td class="p-2">${r.altura || '-'}</td>
+          <td class="p-2">${r.nos}</td>
+          <td class="p-2">${r.primeiroRamo || '-'}</td>
+          <td class="p-2">${r.dae || '-'}</td>
+          <td class="p-2">${r.macas || '0'}</td>
+          <td class="p-2">${r.abortos || '0'}</td>
+          <td class="p-2">${r.primeiroCapulho || '-'}</td>
+          <td class="p-2">${r.ultimoCapulho || '-'}</td>
+          <td class="p-2">${r.capulhosMetro || '0'}</td>
+          <td class="p-2">${r.metrosColhido || '-'}</td>
+          <td class="p-2">${r.capulhosPlanta || '0'}</td>
+          <td class="p-2">${r.rendimentoAM || '-'}</td>
+          <td class="p-2">${r.rfAlgodoeira || '-'}</td>
+          <td class="p-2">${r.prodCaroco || '-'}</td>
+          <td class="p-2">${r.fibraEst || '-'}</td>
+          <td class="p-2">${r.mic || '-'}</td>
+          <td class="p-2">${r.sfi || '-'}</td>
+          <td class="p-2">${r.str || '-'}</td>
+          <td class="p-2 no-print"><button onclick="remover(${i})" class="font-bold text-red-600">Excluir</button></td>
+        </tr>`;
+    });
+    const mob = document.getElementById('tabelaMobile');
+    if(mob){
+      mob.innerHTML = '';
+      registros.forEach((r, i) => {
+        mob.innerHTML += `
+          <div class="record-card">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <strong class="text-blue-800">${r.cultivar || '-'}</strong>
+              <button onclick="remover(${i})" class="font-bold text-red-600 no-print">Excluir</button>
+            </div>
+            <div class="record-grid">
+              <span><b>Altura</b>${r.altura || '-'}</span><span><b>Nós haste</b>${r.nos || '-'}</span>
+              <span><b>1º ramo</b>${r.primeiroRamo || '-'}</span><span><b>DAE</b>${r.dae || '-'}</span>
+              <span><b>Maçãs</b>${r.macas || '0'}</span><span><b>Abortos</b>${r.abortos || '0'}</span>
+              <span><b>1º capulho</b>${r.primeiroCapulho || '-'}</span><span><b>Últ. capulho</b>${r.ultimoCapulho || '-'}</span>
+              <span><b>Cap./m</b>${r.capulhosMetro || '0'}</span><span><b>Metros colhido</b>${r.metrosColhido || '-'}</span>
+              <span><b>Cap./pl</b>${r.capulhosPlanta || '0'}</span><span><b>Rend. AM %</b>${r.rendimentoAM || '-'}</span>
+              <span><b>RF algod.</b>${r.rfAlgodoeira || '-'}</span><span><b>Prod. @</b>${r.prodCaroco || '-'}</span>
+              <span><b>Fibra %</b>${r.fibraEst || '-'}</span><span><b>MIC</b>${r.mic || '-'}</span>
+              <span><b>SFI</b>${r.sfi || '-'}</span><span><b>STR</b>${r.str || '-'}</span>
+            </div>
+          </div>`;
+      });
+    }
+  }
+
+  function persistir(){
+    localStorage.setItem('relatorioAlgodaoComdeagro_v4', JSON.stringify(registros));
+    render();
+  }
+
+  function remover(i){
+    if(confirm('Remover este registro?')){
+      registros.splice(i, 1);
+      persistir();
+    }
+  }
+
+  function salvarLocal(){
+    persistir();
+    alert('Relatório salvo com sucesso!');
+  }
+
+  function limparTudo(){
+    if(confirm('Apagar todos os registros?')){
+      registros = [];
+      persistir();
+    }
+  }
+
+  function gerarPDF(){ window.print(); }
+
+  function atualizarLinkLocalizacao(){
+    const lat = v('lat'), lng = v('lng');
+    const box = document.getElementById('localizacaoLink');
+    if(box && lat && lng){
+      const url = `https://www.google.com/maps?q=${lat},${lng}`;
+      box.innerHTML = `<a href="${url}" target="_blank" rel="noopener">Abrir localização no Google Maps</a>`;
+    }
+  }
+
+  function capturarLocalizacao(){
+    if(!navigator.geolocation){ alert('Geolocalização não suportada.'); return; }
+    navigator.geolocation.getCurrentPosition(p => {
+      set('lat', p.coords.latitude.toFixed(6));
+      set('lng', p.coords.longitude.toFixed(6));
+      atualizarLinkLocalizacao();
+    }, () => alert('Erro ao capturar localização.'));
+  }
+
+  function exportarCSV(){
+    const meta = ['parceiro','fazenda','cidade','coordenadorTecnico','dmResponsavel','posicionamento','cultivar','dataPlantio','populacao','stand','area','lat','lng','concorrente','dataColheita'].map(id=>v(id));
+    const head = ['Produtor','Fazenda','Cidade','Coordenador Técnico','DM Responsável','Posicionamento','Cultivar','Data Plantio','População','Stand','Área','Lat','Lng','Concorrente','Data Colheita','Cultivar Registro','Altura','Nós Haste','1º Ramo','DAE','Maçãs','Abortos','1º Capulho','Último Capulho','Cap/m','Metros Colhido','Cap/pl','Rend AM %','RF Algodoeira','Prod Caroço (@)','Fibra Est %','MIC','SFI','STR','Obs'];
+    const linhas = registros.map(r => [...meta, r.cultivar, r.altura, r.nos, r.primeiroRamo, r.dae, r.macas, r.abortos, r.primeiroCapulho, r.ultimoCapulho, r.capulhosMetro, r.metrosColhido, r.capulhosPlanta, r.rendimentoAM, r.rfAlgodoeira, r.prodCaroco, r.fibraEst, r.mic, r.sfi, r.str, r.observacao].map(x => `"${String(x||'').replaceAll('"','""')}"`).join(';'));
+    const blob = new Blob([[head.join(';'), ...linhas].join('\n')], {type:'text/csv;charset=utf-8'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'relatorio_algodao.csv';
+    a.click();
+  }
+
+  atualizarLinkLocalizacao();
+  render();
+</script>
+</body>
+</html>
